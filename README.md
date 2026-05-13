@@ -2,6 +2,11 @@
 
 A **cyberpunk-powered, Gen-Z focused** CGPA tracking dashboard built for India's **10-point CGPA system** and **B.Tech 8-semester structure**.
 
+## 🔗 Live Demo
+**➡️ [https://gpacalculator-jqbe0wjx5-keerthi0168s-projects.vercel.app/](https://gpacalculator-jqbe0wjx5-keerthi0168s-projects.vercel.app/)**
+
+Try it now — no installation needed!
+
 ## ✨ Features
 
 - **8-Semester B.Tech Support**: Pre-configured for standard B.Tech programs
