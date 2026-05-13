@@ -227,30 +227,34 @@ function renderSemesters() {
     const marksObtainedInput = card.querySelector('.marks-obtained-input');
     if (marksObtainedInput) {
       marksObtainedInput.value = sem.marksObtained || '';
-      marksObtainedInput.addEventListener('change', (e) => {
+      const updateMarks = () => {
         const s = state.semesters.find(x => x.id === sem.id);
         if (s) {
-          s.marksObtained = parseFloat(e.target.value) || 0;
+          s.marksObtained = parseFloat(marksObtainedInput.value) || 0;
           s.sgpa = calculateSgpa(s.marksObtained, s.totalMarks);
           renderSemesters();
           calculateAndUpdate();
         }
-      });
+      };
+      marksObtainedInput.addEventListener('change', updateMarks);
+      marksObtainedInput.addEventListener('blur', updateMarks);
     }
     
     // Total marks
     const totalMarksInput = card.querySelector('.total-marks-input');
     if (totalMarksInput) {
       totalMarksInput.value = sem.totalMarks || '';
-      totalMarksInput.addEventListener('change', (e) => {
+      const updateTotalMarks = () => {
         const s = state.semesters.find(x => x.id === sem.id);
         if (s) {
-          s.totalMarks = parseFloat(e.target.value) || 0;
+          s.totalMarks = parseFloat(totalMarksInput.value) || 0;
           s.sgpa = calculateSgpa(s.marksObtained, s.totalMarks);
           renderSemesters();
           calculateAndUpdate();
         }
-      });
+      };
+      totalMarksInput.addEventListener('change', updateTotalMarks);
+      totalMarksInput.addEventListener('blur', updateTotalMarks);
     }
     
     // Remove button
