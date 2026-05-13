@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Build/dist
+dist/
+build/
+node_modules/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
