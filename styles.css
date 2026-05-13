@@ -418,6 +418,21 @@ button:focus-visible {
   box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
 }
 
+.hero-input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(2, 6, 23, 0.34);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.hero-input:focus {
+  border-color: rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
 .tip-box,
 .onboarding-state,
 .planner-output,
@@ -441,10 +456,55 @@ button:focus-visible {
   margin-top: 14px;
 }
 
-.semester-card {
-  overflow: clip;
-  padding: 16px;
-  animation: popIn 0.3s ease both;
+.semester-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.semester-title {
+  flex: 1;
+}
+
+.semester-name-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.semester-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.semester-meta strong {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.meta-divider {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.mini-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  background: rgba(255, 59, 184, 0.12);
+  color: var(--accent-3);
 }
 
 .semester-card[data-open="false"] .semester-body {
@@ -499,10 +559,33 @@ button:focus-visible {
 
 .semester-body {
   display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.28s ease, opacity 0.28s ease;
-  opacity: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin-top: 14px;
+  padding: 12px 0;
+}
+
+.semester-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-sm {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.semester-body input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  font-size: 14px;
 }
 
 .semester-body-inner {
