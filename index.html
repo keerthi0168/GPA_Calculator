@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Premium Indian CGPA dashboard with semester tracking, progress analytics, prediction tools, and export options."
+    />
+    <title>Academic Dashboard — Indian CGPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora--one"></div>
+    <div class="aurora aurora--two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">⚡</span>
+          <div>
+            <p class="eyebrow">GradeFlow for B.Tech</p>
+            <h1>B.Tech CGPA Tracker — 8 Semesters, Infinite Possibilities</h1>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="App actions">
+          <button id="themeToggle" class="btn btn-ghost" type="button">Dark mode</button>
+          <button id="exportPdf" class="btn btn-ghost" type="button" title="Export PDF">PDF</button>
+          <button id="exportExcel" class="btn btn-ghost" type="button" title="Export CSV">CSV</button>
+          <button id="exportShot" class="btn btn-ghost" type="button" title="Screenshot">Shot</button>
+          <button id="resetButton" class="btn btn-danger" type="button">Reset</button>
+        </div>
+      </header>
+
+      <section id="overview" class="hero panel glass compact-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Indian B.Tech CGPA Tracker</p>
+          <h2>Track all 8 semesters, visualize SGPA trends, and nail your final CGPA.</h2>
+          <p class="subtitle">
+            Built for India's 10-point CGPA system. Real-time grade mapping, semester breakdown, and predictive CGPA. Cyberpunk-powered. Gen-Z focused.
+          </p>
+          <div class="hero-pills">
+            <span class="pill">Autosave enabled</span>
+            <span class="pill">Keyboard friendly</span>
+            <span class="pill">Accessible accordion</span>
+            <span class="pill">Responsive on mobile</span>
+          </div>
+        </div>
+
+        <div class="hero-side panel-soft">
+          <div>
+            <span class="label">Standard B.Tech</span>
+            <strong>8 Semesters</strong>
+          </div>
+          <div>
+            <span class="label">Grading system</span>
+            <strong>10-point CGPA</strong>
+          </div>
+          <div>
+            <span class="label">Pass mark (default)</span>
+            <strong id="heroPassMark">40%</strong>
+          </div>
+          <div>
+            <span class="label">Quick fill</span>
+            <button id="quickFill8Sem" class="btn btn-primary btn-compact" type="button">Auto-create 8 sems</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid top-stats" aria-label="Top statistics">
+        <article class="stat-card stat-card--accent">
+          <span>Overall CGPA</span>
+          <strong id="overallCgpa">0.00</strong>
+          <small id="cgpaTag">Getting started</small>
+        </article>
+        <article class="stat-card">
+          <span>Estimated %</span>
+          <strong id="percentEstimate">0.00%</strong>
+          <small id="percentTag">Indian equivalence</small>
+        </article>
+        <article class="stat-card">
+          <span>Credits completed</span>
+          <strong id="creditsFinished">0</strong>
+          <small id="creditsDoneTag">Including passed subjects</small>
+        </article>
+        <article class="stat-card">
+          <span>Remaining credits</span>
+          <strong id="creditsRemaining">0</strong>
+          <small id="creditsLeftTag">Program roadmap</small>
+        </article>
+        <article class="stat-card stat-card--ring">
+          <div class="ring" id="progressRing" aria-label="Academic progress ring">
+            <div class="ring-inner">
+              <strong id="progressPercent">0%</strong>
+              <span>Academic progress</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <main class="main-column">
+          <section id="settingsSection" class="panel glass section-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Program controls</p>
+                <h3>Plan your academic path</h3>
+              </div>
+              <button id="addSemesterTop" class="btn btn-primary" type="button">+ Add semester</button>
+            </div>
+
+            <div class="settings-grid">
+              <label>
+                <span>Total program credits</span>
+                <input id="totalCredits" type="number" min="1" value="160" />
+              </label>
+              <label>
+                <span>Credits already completed</span>
+                <input id="finishedCreditsBefore" type="number" min="0" value="0" />
+              </label>
+              <label>
+                <span>Pass mark</span>
+                <input id="passMark" type="number" min="1" max="100" value="40" />
+              </label>
+              <label>
+                <span>Scale preset</span>
+                <select id="scalePreset">
+                  <option value="indian" selected>Indian 10-point</option>
+                  <option value="cbse">CBSE-style estimate</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="tip-box">
+              Enter marks and credits semester by semester. The dashboard updates SGPA, CGPA,
+              completion progress, and what you need next in real time.
+            </div>
+          </section>
+
+          <section id="semestersSection" class="panel glass section-card section-card--semesters">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Semester workspace</p>
+                <h3>Semester accordion cards</h3>
+              </div>
+              <div class="section-actions">
+                <button id="addSemester" class="btn btn-primary" type="button">+ Add semester</button>
+              </div>
+            </div>
+
+            <div class="onboarding-state" id="emptyState">
+              Start with your first semester. Add subjects, marks, and credits to calculate SGPA instantly.
+            </div>
+
+            <div id="semesterList" class="semester-list"></div>
+          </section>
+        </main>
+
+        <aside id="insightsSection" class="sidebar">
+          <section class="panel glass sticky-panel">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Summary</p>
+                <h3>Sticky academic snapshot</h3>
+              </div>
+            </div>
+
+            <div class="sidebar-stack">
+              <div class="mini-panel">
+                <h4>AI-style suggestions</h4>
+                <div id="insightCards" class="insight-cards"></div>
+              </div>
+
+              <div class="mini-panel">
+                <h4>Semester trend</h4>
+                <div id="trendChart" class="chart-card" aria-label="Semester GPA trend chart"></div>
+              </div>
+
+              <div class="mini-panel">
+                <h4>Grade distribution</h4>
+                <div id="gradeDistribution" class="distribution"></div>
+              </div>
+
+              <div class="mini-panel">
+                <h4>What-if simulator</h4>
+                <div class="settings-grid compact-grid">
+                  <label>
+                    <span>Target CGPA</span>
+                    <input id="targetCgpa" type="number" min="0" max="10" step="0.1" value="8.5" />
+                  </label>
+                  <label>
+                    <span>Future credits</span>
+                    <input id="futureCredits" type="number" min="0" step="0.5" value="20" />
+                  </label>
+                  <label>
+                    <span>Expected SGPA</span>
+                    <input id="expectedSgpa" type="number" min="0" max="10" step="0.1" value="8.5" />
+                  </label>
+                  <label>
+                    <span>Attendance %</span>
+                    <input id="attendancePercent" type="number" min="0" max="100" step="1" value="75" />
+                  </label>
+                </div>
+                <div id="plannerOutput" class="planner-output"></div>
+              </div>
+
+              <div class="mini-panel">
+                <h4>Prediction</h4>
+                <div id="predictionOutput" class="prediction-card"></div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" data-scroll-target="#overview">Overview</button>
+      <button type="button" data-scroll-target="#settingsSection">Settings</button>
+      <button type="button" data-scroll-target="#semestersSection">Semesters</button>
+      <button type="button" data-scroll-target="#insightsSection">Insights</button>
+    </nav>
+
+    <div class="floating-actions">
+      <button id="floatingAddSemester" class="floating-action" type="button" aria-label="Quick add" title="Quick add">
+        <span class="fa-plus">+</span>
+        <span class="fab-label">Add</span>
+      </button>
+      <div class="fab-tooltip" id="fabTooltip">Quick Add</div>
+    </div>
+
+    <dialog id="addSemesterModal" class="dialog-card add-semester-modal">
+      <form method="dialog" class="dialog-inner" id="addSemesterForm">
+        <h3>Quick Add Semester</h3>
+        <p class="subtitle">Enter a semester name and add it quickly.</p>
+        <label>
+          <span>Semester name</span>
+          <input id="quickSemesterName" type="text" placeholder="Semester 3" />
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" class="btn btn-ghost" type="submit">Cancel</button>
+          <button id="confirmAddSemester" value="default" class="btn btn-primary" type="submit">Add Semester</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="resetDialog" class="dialog-card">
+      <form method="dialog" class="dialog-inner">
+        <h3>Reset dashboard?</h3>
+        <p>
+          This will clear all semesters, settings, theme preferences, and local autosaved data.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel" class="btn btn-ghost" type="submit">Cancel</button>
+          <button id="confirmReset" value="default" class="btn btn-danger" type="submit">Reset</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="semesterTemplate">
+      <article class="semester-card glass" data-open="true"></article>
+    </template>
+
+    <template id="subjectTemplate">
+      <tr class="subject-row"></tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
