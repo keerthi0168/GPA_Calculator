@@ -869,6 +869,8 @@ button:focus-visible {
   border: 0;
   padding: 0;
   background: transparent;
+  width: 100%;
+  max-width: calc(100vw - 40px);
 }
 
 .dialog-card::backdrop {
@@ -878,8 +880,12 @@ button:focus-visible {
 }
 
 .dialog-inner {
-  width: min(520px, calc(100vw - 30px));
-  padding: 22px;
+  width: 100%;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .dialog-inner p {
@@ -888,8 +894,19 @@ button:focus-visible {
 }
 
 .dialog-actions {
+  display: flex;
   justify-content: flex-end;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.dialog-actions button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .empty-state,
