@@ -3,13 +3,20 @@
 A **cyberpunk-powered, Gen-Z focused** CGPA tracking dashboard built for India's **10-point CGPA system** and **B.Tech 8-semester structure**.
 
 ## 🔗 Live Demo
-**➡️ [https://gpacalculator-jqbe0wjx5-keerthi0168s-projects.vercel.app/](https://gpacalculator-jqbe0wjx5-keerthi0168s-projects.vercel.app/)**
+**➡️ https://gpacalculator-mocha.vercel.app**
+
 
 Try it now — no installation needed!
 
 ## 📸 Screenshots
 
 ### Main Dashboard
+
+![GradeFlow Dashboard](assets/screenshot-1.png)
+
+![GradeFlow Dashboard 2](assets/screenshot-2.png)
+
+### Main Dashboard (details)
 - **Real-time CGPA Display**: Shows your current CGPA (e.g., 7.64) prominently
 - **Semester Cards**: Track each semester with marks obtained, total marks, and calculated SGPA
 - **Live Analytics**:
@@ -17,6 +24,7 @@ Try it now — no installation needed!
   - Quick insights (showing solid progress, "You're building a strong CGPA")
   - Program completion status (Final CGPA when all semesters are done)
 - **Dark Mode (Cyberpunk)**: Neon violet, cyan, and hot pink accents on dark background
+
 
 ### Add Semester Modal
 - Clean dialog to add semesters manually with semester name input
