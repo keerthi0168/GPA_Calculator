@@ -7,6 +7,22 @@ A **cyberpunk-powered, Gen-Z focused** CGPA tracking dashboard built for India's
 
 Try it now — no installation needed!
 
+## 📸 Screenshots
+
+### Main Dashboard
+- **Real-time CGPA Display**: Shows your current CGPA (e.g., 7.64) prominently
+- **Semester Cards**: Track each semester with marks obtained, total marks, and calculated SGPA
+- **Live Analytics**:
+  - Semester trend chart (visual graph of your SGPA progression)
+  - Quick insights (showing solid progress, "You're building a strong CGPA")
+  - Program completion status (Final CGPA when all semesters are done)
+- **Dark Mode (Cyberpunk)**: Neon violet, cyan, and hot pink accents on dark background
+
+### Add Semester Modal
+- Clean dialog to add semesters manually with semester name input
+- Smooth glassmorphism design with cancel/save buttons
+- Pre-filled with "Semester 9" and auto-increment support
+
 ## ✨ Features
 
 - **8-Semester B.Tech Support**: Pre-configured for standard B.Tech programs
@@ -14,8 +30,8 @@ Try it now — no installation needed!
 - **Cyberpunk UI/UX**: Neon accents, glass morphism, smooth animations
 - **Smart Analytics**:
   - Real-time CGPA and SGPA tracking
-  - Semester trends chart
-  - Grade distribution visualization
+  - Semester trends chart with visual progression
+  - Quick insights & progress tracking
   - Predictive CGPA forecasting
   - Target CGPA planning
 - **Quick Fill**: Auto-create 8 semesters in one click
